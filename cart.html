@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite - Cart</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8eaf5;
+        }
+
+        header {
+            background: #8e3384;
+
+            color: white;
+
+            padding: 20px;
+
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+
+            max-width: 900px;
+
+            margin: 30px auto;
+        }
+
+        .item {
+            background: white;
+
+            margin-bottom: 15px;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-info h3 {
+            color: #333;
+
+            margin-bottom: 7px;
+        }
+
+        .item-info p {
+            color: #777;
+
+            margin-bottom: 5px;
+        }
+
+        .item-total {
+            color: #8e3384 !important;
+
+            font-weight: bold;
+        }
+
+        .quantity {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 10px;
+        }
+
+        .quantity button {
+            width: 35px;
+
+            height: 35px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #8e3384;
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+        }
+
+        .quantity span {
+            font-size: 18px;
+
+            font-weight: bold;
+
+            min-width: 25px;
+
+            text-align: center;
+        }
+
+        .remove {
+            border: none;
+
+            background: #f44336;
+
+            color: white;
+
+            padding: 8px 12px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        .total-box {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            margin-top: 20px;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.1);
+
+            text-align: right;
+        }
+
+        .total-box h2 {
+            color: #8e3384;
+        }
+
+        .buttons {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .buttons button {
+            flex: 1;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+        .back {
+            background: #2196f3;
+        }
+
+        .clear {
+            background: #f44336;
+        }
+
+        .order {
+            background: #4caf50;
+        }
+
+        .empty {
+            background: white;
+
+            padding: 50px 20px;
+
+            text-align: center;
+
+            border-radius: 10px;
+        }
+
+        .empty p {
+            color: #777;
+
+            margin: 15px 0;
+        }
+
+        .empty button {
+            padding: 12px 20px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #8e3384;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+
+            .item {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <header>
+
+        <h1>
+            🛒 My Cart
+        </h1>
+
+    </header>
+
+
+    <div class="container">
+
+        <div id="cartItems"></div>
+
+
+        <div
+            class="total-box"
+            id="totalBox"
+            style="display:none;"
+        >
+
+            <h2>
+
+                Grand Total: ₹
+
+                <span id="grandTotal">
+                    0
+                </span>
+
+            </h2>
+
+        </div>
+
+
+        <div
+            class="buttons"
+            id="actionButtons"
+            style="display:none;"
+        >
+
+            <button
+                class="back"
+                onclick="goToMenu()"
+            >
+                ⬅ Back to Menu
+            </button>
+
+
+            <button
+                class="clear"
+                onclick="clearCart()"
+            >
+                🗑 Clear Cart
+            </button>
+
+
+            <button
+                class="order"
+                onclick="placeOrder()"
+            >
+                ✅ Place Order
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem("cart")
+            ) || [];
+
+
+        function displayCart() {
+
+            let cartItems =
+                document.getElementById("cartItems");
+
+            let totalBox =
+                document.getElementById("totalBox");
+
+            let actionButtons =
+                document.getElementById("actionButtons");
+
+
+            cartItems.innerHTML = "";
+
+
+            if (cart.length === 0) {
+
+                totalBox.style.display = "none";
+
+                actionButtons.style.display = "none";
+
+
+                cartItems.innerHTML = `
+
+                    <div class="empty">
+
+                        <h2>
+                            🛒 Your Cart is Empty
+                        </h2>
+
+                        <p>
+                            Add some delicious food!
+                        </p>
+
+                        <button onclick="goToMenu()">
+                            🍔 Go to Menu
+                        </button>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            totalBox.style.display = "block";
+
+            actionButtons.style.display = "flex";
+
+
+            let grandTotal = 0;
+
+
+            cart.forEach(function(item, index) {
+
+                let itemTotal =
+                    item.price * item.quantity;
+
+
+                grandTotal += itemTotal;
+
+
+                cartItems.innerHTML += `
+
+                    <div class="item">
+
+                        <div class="item-info">
+
+                            <h3>
+                                ${item.name}
+                            </h3>
+
+                            <p>
+                                Price: ₹${item.price}
+                            </p>
+
+                            <p class="item-total">
+                                Item Total: ₹${itemTotal}
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="quantity">
+
+                                <button
+                                    onclick="decreaseQuantity(${index})"
+                                >
+                                    −
+                                </button>
+
+                                <span>
+                                    ${item.quantity}
+                                </span>
+
+                                <button
+                                    onclick="increaseQuantity(${index})"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+
+                            <button
+                                class="remove"
+                                onclick="removeItem(${index})"
+                            >
+                                ❌ Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            document.getElementById("grandTotal")
+                .innerText = grandTotal;
+
+        }
+
+
+        function increaseQuantity(index) {
+
+            cart[index].quantity++;
+
+            saveCart();
+
+        }
+
+
+        function decreaseQuantity(index) {
+
+            if (cart[index].quantity > 1) {
+
+                cart[index].quantity--;
+
+            }
+
+            else {
+
+                cart.splice(index, 1);
+
+            }
+
+            saveCart();
+
+        }
+
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            saveCart();
+
+        }
+
+
+        function clearCart() {
+
+            if (cart.length === 0) {
+                return;
+            }
+
+
+            if (
+                confirm(
+                    "Are you sure you want to clear the cart?"
+                )
+            ) {
+
+                cart = [];
+
+                localStorage.removeItem("cart");
+
+                displayCart();
+
+            }
+
+        }
+
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+
+        }
+
+
+        function placeOrder() {
+
+            if (cart.length === 0) {
+
+                alert(
+                    "Your cart is empty!"
+                );
+
+                return;
+
+            }
+
+
+            localStorage.setItem(
+                "lastOrder",
+                JSON.stringify(cart)
+            );
+
+
+            localStorage.removeItem("cart");
+
+
+            window.location.href =
+                "order.html";
+
+        }
+
+
+        function goToMenu() {
+
+            window.location.href =
+                "menu.html";
+
+        }
+
+
+        displayCart();
+
+    </script>
+
+
+</body>
+
+</html>

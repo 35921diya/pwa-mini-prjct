@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite - Sign Up</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("food-bg.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .signup-box {
+            width: 370px;
+
+            background: rgb(250, 96, 206);
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.3);
+
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #6b0984;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #0e0404;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 13px;
+
+            margin: 7px 0;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #659be8;
+        }
+
+        .signup-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #8e3384;
+
+            color: white;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+        .signup-btn:hover {
+            background: #b5488f;
+        }
+
+        .login-link {
+            margin-top: 18px;
+
+            color: #0e0404;
+
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #6b0984;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            margin-top: 12px;
+
+            color: red;
+
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="signup-box">
+
+
+        <div class="logo">
+            🍔
+        </div>
+
+
+        <h1>
+            QuickBite
+        </h1>
+
+
+        <p class="subtitle">
+            Create your account
+        </p>
+
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+        >
+
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+        >
+
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Create Username"
+        >
+
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Create Password"
+        >
+
+
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+        >
+
+
+        <button
+            class="signup-btn"
+            onclick="signUp()"
+        >
+            Sign Up
+        </button>
+
+
+        <p
+            class="message"
+            id="message"
+        ></p>
+
+
+        <p class="login-link">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </p>
+
+
+    </div>
+
+
+    <script>
+
+        function signUp() {
+
+            let name =
+                document.getElementById("name").value.trim();
+
+            let email =
+                document.getElementById("email").value.trim();
+
+            let username =
+                document.getElementById("username").value.trim();
+
+            let password =
+                document.getElementById("password").value.trim();
+
+            let confirmPassword =
+                document.getElementById("confirmPassword").value.trim();
+
+            let message =
+                document.getElementById("message");
+
+
+            /* Check empty fields */
+
+            if (
+                name === "" ||
+                email === "" ||
+                username === "" ||
+                password === "" ||
+                confirmPassword === ""
+            ) {
+
+                message.innerHTML =
+                    "Please fill in all fields.";
+
+                return;
+            }
+
+
+            /* Check password */
+
+            if (password !== confirmPassword) {
+
+                message.innerHTML =
+                    "Passwords do not match.";
+
+                return;
+            }
+
+
+            /* Check password length */
+
+            if (password.length < 6) {
+
+                message.innerHTML =
+                    "Password must contain at least 6 characters.";
+
+                return;
+            }
+
+
+            /* Save user information */
+
+            localStorage.setItem(
+                "name",
+                name
+            );
+
+            localStorage.setItem(
+                "email",
+                email
+            );
+
+            localStorage.setItem(
+                "username",
+                username
+            );
+
+            localStorage.setItem(
+                "password",
+                password
+            );
+
+
+            /* Show success message */
+
+            alert(
+                "🎉 Account created successfully!"
+            );
+
+
+            /* Go to login page */
+
+            window.location.href =
+                "login.html";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
